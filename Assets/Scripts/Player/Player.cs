@@ -10,7 +10,9 @@ namespace SSunSoft.RPGUdemy
 
         private UI ui;
         public PlayerInputSet input { get; private set; }
+        public Player_SkillManager skillManager { get; private set; }
 
+        #region State Variables
         public Player_IdleState idleState { get; private set; }
         public Player_MoveState moveState { get; private set; }
         public Player_JumpState jumpState { get; private set; }
@@ -22,6 +24,8 @@ namespace SSunSoft.RPGUdemy
         public Player_JumpAttackState jumpAttackState { get; private set; }
         public Player_DeadState deadState { get; private set; }
         public Player_CounterAttackState counterAttackState { get; private set; }
+
+        #endregion
 
         [Header("Attack Details")]
         public Vector2[] attackVelocity;
@@ -50,6 +54,7 @@ namespace SSunSoft.RPGUdemy
 
             ui = FindAnyObjectByType<UI>();
             input = new PlayerInputSet();
+            skillManager = GetComponent<Player_SkillManager>();
 
             idleState = new Player_IdleState(this, stateMachine, "Idle");
             moveState = new Player_MoveState(this, stateMachine, "Move");

@@ -6,6 +6,8 @@ namespace SSunSoft.RPGUdemy
     public class Skill_DataSO : ScriptableObject
     {
         public int cost;
+        public SkillType skillType;
+        public SkillUpgradType upgradType;
 
         [Header("Skill Description")]
         public string displayName;

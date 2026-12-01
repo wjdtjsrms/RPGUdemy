@@ -4,6 +4,7 @@ namespace SSunSoft.RPGUdemy
     {
         protected Player player;
         protected PlayerInputSet input;
+        protected Player_SkillManager skills;
 
 
         public PlayerState(Player player, StateMachine stateMachine, string animBoolName) : base(stateMachine, animBoolName)
@@ -14,6 +15,7 @@ namespace SSunSoft.RPGUdemy
             rb = player.rb;
             input = player.input;
             stats = player.stats;
+            skills = player.skillManager;
         }
 
         public override void Update()
@@ -21,7 +23,10 @@ namespace SSunSoft.RPGUdemy
             base.Update();
 
             if (input.Player.Dash.WasPerformedThisFrame() && CanDash())
+            {
+                skills.dash.SetSkillOnCooldown();
                 stateMachine.ChangeState(player.dashState);
+            }
         }
 
         public override void UpdateAnimationParameters()
@@ -33,6 +38,9 @@ namespace SSunSoft.RPGUdemy
 
         private bool CanDash()
         {
+            if (skills.dash.CanUseSkill() == false)
+                return false;
+
             if (player.wallDetected)
                 return false;
 

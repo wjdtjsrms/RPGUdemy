@@ -53,6 +53,8 @@ namespace SSunSoft.RPGUdemy
 
             skillTree.RemoveSkillPoints(skillData.cost);
             connectHandler.UnlockConnectionImage(true);
+
+            skillTree.skillManager.GetSkillByType(skillData.skillType).SetSkillUpgrade(skillData.upgradType);
         }
 
         private bool CanBeUnlocked()
@@ -105,16 +107,20 @@ namespace SSunSoft.RPGUdemy
         {
             ui.skillToolTip.ShowToolTip(true, rect, this);
 
-            if (!isUnlocked || !isLocked)
-                ToggleNodeHighlight(true);
+            if (isUnlocked || isLocked)
+                return;
+
+            ToggleNodeHighlight(true);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             ui.skillToolTip.ShowToolTip(false, rect);
 
-            if (!isUnlocked || !isLocked)
-                ToggleNodeHighlight(false);
+            if (isUnlocked || isLocked)
+                return;
+
+            ToggleNodeHighlight(false);
         }
 
         private void ToggleNodeHighlight(bool highlight)
